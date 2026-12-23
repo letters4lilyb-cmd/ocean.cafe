@@ -1,0 +1,1024 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocean Café 🐚</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&family=Pacifico&display=swap');
+
+:root {
+  --blue: #65cbd8;
+  --dark: #267b91;
+  --light: #e6fbfc;
+  --pink: #f5b6d4;
+  --purple: #c9b5ed;
+  --cream: #fffaf0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at top, #d4f8fa, transparent 65%),
+    linear-gradient(135deg,#a9e5eb,#e8dafa);
+  font-family: 'Quicksand', sans-serif;
+  color: #386d83;
+  min-height: 100vh;
+}
+
+button, select {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button {
+  border: 0;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+button:active { transform: scale(.97); }
+
+.topbar {
+  background: linear-gradient(90deg,#69cbd7,#a3dfea,#d9c3ef);
+  padding: 13px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  box-shadow: 0 3px 12px #5cabb555;
+}
+
+.logo {
+  font-family: 'Pacifico', cursive;
+  font-size: 28px;
+  text-shadow: 2px 2px #4899aa;
+}
+
+.top-info {
+  display: flex;
+  gap: 17px;
+  font-weight: 800;
+  flex-wrap: wrap;
+}
+
+.top-info span {
+  background: #ffffff44;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 22px;
+}
+
+.hero {
+  background: linear-gradient(120deg,#fff,#e9fbfc);
+  border: 3px solid white;
+  border-radius: 25px;
+  padding: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 5px 20px #519eb522;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.hero h1 {
+  font-family: 'Pacifico', cursive;
+  color: #4caebe;
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+
+.hero p { margin: 0; line-height: 1.6; }
+
+.hero-art {
+  font-size: 70px;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: white;
+  border: 2px solid #d1f0f1;
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 3px 10px #5796a322;
+}
+
+.stat .emoji { font-size: 26px; }
+.stat .number {
+  font-size: 22px;
+  font-weight: 800;
+  color: #3c9fb1;
+}
+.stat small { color: #8aaeb8; font-weight: 700; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+}
+
+.panel {
+  background: #ffffffed;
+  border: 2px solid white;
+  border-radius: 22px;
+  padding: 19px;
+  box-shadow: 0 4px 15px #519eb522;
+  margin-bottom: 17px;
+}
+
+.panel h2 {
+  color: #429caf;
+  margin: 0 0 14px;
+  font-size: 19px;
+}
+
+.customer-area {
+  background: linear-gradient(140deg,#e7fbfc,#f5eafa);
+  border-radius: 18px;
+  padding: 16px;
+  min-height: 190px;
+  text-align: center;
+}
+
+.customer {
+  font-size: 63px;
+  animation: float 3s infinite ease-in-out;
+}
+
+.speech {
+  background: white;
+  border-radius: 15px;
+  padding: 12px;
+  margin: 8px auto;
+  max-width: 330px;
+  font-weight: 700;
+}
+
+.order-tag {
+  display: inline-block;
+  background: #fce4f0;
+  color: #b76b98;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+
+.menu-item {
+  background: #f0fbfc;
+  border: 2px solid #d4f0f3;
+  border-radius: 15px;
+  padding: 12px;
+  text-align: center;
+}
+
+.menu-item .food {
+  font-size: 33px;
+}
+
+.menu-item h3 {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.menu-item p {
+  font-size: 12px;
+  margin: 4px;
+  color: #8aabb4;
+}
+
+.menu-item button {
+  background: #73cbd5;
+  color: white;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-weight: 800;
+  margin-top: 5px;
+}
+
+.action {
+  background: linear-gradient(90deg,#6ac8d5,#a6cbe9);
+  color: white;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  width: 100%;
+  margin-top: 9px;
+}
+
+.action.pink {
+  background: linear-gradient(90deg,#e9aaca,#c7b3e8);
+}
+
+.action:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.inventory-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px;
+  border-bottom: 1px solid #e3f2f3;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.progress {
+  background: #e5f2f3;
+  height: 13px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress div {
+  background: linear-gradient(90deg,#67cbd4,#e7b5d6);
+  height: 100%;
+  transition: .3s;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tab {
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: #ffffffbb;
+  color: #5594a6;
+  font-weight: 800;
+}
+
+.tab.active {
+  background: #60bdcb;
+  color: white;
+}
+
+.hidden { display: none !important; }
+
+.log {
+  max-height: 155px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #7c9eaa;
+}
+
+.upgrade {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #e3f2f3;
+  padding: 12px 0;
+}
+
+.upgrade button {
+  background: #d9c3ed;
+  color: white;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 800;
+}
+
+.upgrade button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.notice {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #387e91;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 25px;
+  box-shadow: 0 4px 15px #245c7333;
+  z-index: 10;
+  font-weight: 800;
+  animation: appear .3s;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translate(-50%,15px); }
+  to { opacity: 1; transform: translate(-50%,0); }
+}
+
+.footer {
+  text-align: center;
+  padding: 18px;
+  color: #78aab5;
+  font-size: 12px;
+}
+
+.bubble {
+  position: fixed;
+  bottom: -20px;
+  border: 2px solid #ffffff88;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: rise linear forwards;
+  z-index: -1;
+}
+
+@keyframes rise {
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+@media(max-width:750px) {
+  .layout { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2,1fr); }
+  .hero-art { font-size: 48px; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+}
+
+@media(max-width:420px) {
+  .container { padding: 12px; }
+  .menu-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">🐚 Ocean Café</div>
+  <div class="top-info">
+    <span id="day">☀️ Day 1</span>
+    <span id="clock">🕘 9:00 AM</span>
+    <span>🌊 Est. 2026</span>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div>
+    <h1>Welcome to Ocean Café!</h1>
+    <p>Your little seaside business awaits. Serve customers,<br>
+    discover recipes, and create the cutest café by the sea.</p>
+    <p style="margin-top:10px;color:#cf93b7;font-weight:800">
+      ✧ Fresh waves, sweet treats & happy days ✧
+    </p>
+  </div>
+  <div class="hero-art">🧜🏻‍♀️🐬</div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <div class="emoji">💰</div>
+    <div class="number" id="money">$150</div>
+    <small>CAFE MONEY</small>
+  </div>
+  <div class="stat">
+    <div class="emoji">⭐</div>
+    <div class="number" id="rating">0.0</div>
+    <small>REPUTATION</small>
+  </div>
+  <div class="stat">
+    <div class="emoji">🐚</div>
+    <div class="number" id="served">0</div>
+    <small>CUSTOMERS SERVED</small>
+  </div>
+  <div class="stat">
+    <div class="emoji">💗</div>
+    <div class="number" id="level">1</div>
+    <small>CAFE LEVEL</small>
+  </div>
+</section>
+
+<nav class="tabs">
+  <button class="tab active" onclick="showTab('cafe',this)">🏝️ Café</button>
+  <button class="tab" onclick="showTab('inventory',this)">🧺 Inventory</button>
+  <button class="tab" onclick="showTab('upgrades',this)">✨ Upgrades</button>
+  <button class="tab" onclick="showTab('collection',this)">🐠 Collection</button>
+</nav>
+
+<div id="cafe" class="layout">
+
+<section>
+  <div class="panel">
+    <h2>♡ Your Customer</h2>
+    <div class="customer-area">
+      <div class="customer" id="customerEmoji">👩🏻‍🦰</div>
+      <div class="speech" id="customerSpeech">
+        "Hi! Could I see your menu, please?"
+      </div>
+      <div class="order-tag" id="orderLabel">Waiting for order...</div>
+    </div>
+    <button class="action" id="newOrder" onclick="newCustomer()">
+      ☀️ Welcome Customer
+    </button>
+    <button class="action pink" onclick="skipCustomer()">
+      Let customer leave
+    </button>
+  </div>
+
+  <div class="panel">
+    <h2>🍰 Café Menu</h2>
+    <p style="font-size:12px;color:#91aeb5">
+      Select what your customer ordered to prepare it.
+    </p>
+    <div class="menu-grid" id="menu"></div>
+  </div>
+
+  <div class="panel">
+    <h2>🍳 Preparation Station</h2>
+    <div id="preparation">
+      <p style="color:#a1b7bd;font-size:13px">
+        Welcome a customer to begin preparing their order!
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="panel">
+    <h2>🎯 Daily Goal</h2>
+    <p id="goalText">Serve 5 customers today!</p>
+    <div class="progress">
+      <div id="goalBar" style="width:0%"></div>
+    </div>
+    <small id="goalCount">0 / 5 customers</small>
+    <button class="action pink" onclick="endDay()">🌙 Close Café for Today</button>
+  </div>
+
+  <div class="panel">
+    <h2>🌸 Today's Specials</h2>
+    <div style="background:#f9eaf3;border-radius:15px;padding:14px">
+      <div style="font-size:30px">🧋🍓</div>
+      <b>Strawberry Pearl Frappe</b>
+      <p style="font-size:12px">A refreshing drink with strawberry and pearls!</p>
+      <b style="color:#ca83ad">$18</b>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>📖 Café Journal</h2>
+    <div class="log" id="journal">
+      🌊 Your café adventure begins!<br>
+      🐚 A beautiful day by the sea.<br>
+      💗 Waiting for your first customer.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>🌴 Café Atmosphere</h2>
+    <p style="font-size:13px">Your café is currently:</p>
+    <h3 style="color:#58b8c8" id="atmosphere">🐚 A cozy little seaside café</h3>
+    <p style="font-size:12px;color:#91aeb5">
+      Keep serving customers to build your reputation!
+    </p>
+  </div>
+</section>
+</div>
+
+<div id="inventory" class="hidden">
+  <div class="panel">
+    <h2>🧺 Ingredient Storage</h2>
+    <p>Keep track of your café supplies. Preparing food uses ingredients!</p>
+    <div id="inventoryList"></div>
+    <button class="action" onclick="restock()">🛒 Restock Everything ($35)</button>
+  </div>
+</div>
+
+<div id="upgrades" class="hidden">
+  <div class="panel">
+    <h2>✨ Café Upgrades</h2>
+    <p>Use your earnings to create your dream seaside café!</p>
+    <div id="upgradeList"></div>
+  </div>
+</div>
+
+<div id="collection" class="hidden">
+  <div class="panel">
+    <h2>🐠 Ocean Collection</h2>
+    <p>Discover sea creatures as your café becomes more popular!</p>
+    <div id="creatureList" class="menu-grid"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  🌊 OCEAN CAFÉ © 2026 · Made with love, pearls & sea salt 🐚
+  <br><br>
+  <button class="tab" onclick="saveGame()">💾 Save Game</button>
+  <button class="tab" onclick="resetGame()">↻ Reset Game</button>
+</footer>
+
+</main>
+
+<div id="notice" class="notice hidden"></div>
+
+<script>
+
+// ==============================
+// GAME DATA
+// ==============================
+
+const recipes = [
+  {name:"Mermaid Latte",emoji:"🧋",price:15,ingredients:{coffee:1,milk:1,pearls:1},time:3},
+  {name:"Ocean Blue Soda",emoji:"🥤",price:12,ingredients:{soda:1,ice:1},time:2},
+  {name:"Pearl Milk Tea",emoji:"🧋",price:16,ingredients:{tea:1,milk:1,pearls:2},time:3},
+  {name:"Seafoam Cupcake",emoji:"🧁",price:14,ingredients:{flour:1,sugar:1,cream:1},time:3},
+  {name:"Starfish Cookies",emoji:"🍪",price:10,ingredients:{flour:1,sugar:2},time:2},
+  {name:"Coral Cake",emoji:"🍰",price:22,ingredients:{flour:2,sugar:1,cream:2},time:4},
+  {name:"Tropical Smoothie",emoji:"🥥",price:18,ingredients:{fruit:2,ice:1,milk:1},time:3},
+  {name:"Strawberry Pearl Frappe",emoji:"🍓",price:18,ingredients:{fruit:2,milk:1,pearls:1},time:4},
+  {name:"Seashell Macarons",emoji:"🍬",price:20,ingredients:{flour:1,sugar:2,cream:1},time:4},
+  {name:"Blueberry Ocean Pie",emoji:"🥧",price:25,ingredients:{fruit:2,flour:1,sugar:1},time:5}
+];
+
+const characters = [
+  {emoji:"👩🏻‍🦰",name:"Ariel"},
+  {emoji:"🧜🏻‍♀️",name:"Marina"},
+  {emoji:"🧑🏽",name:"Kai"},
+  {emoji:"👩🏾",name:"Coral"},
+  {emoji:"👨🏻‍🦱",name:"Finn"},
+  {emoji:"👩🏼",name:"Pearl"},
+  {emoji:"🧑🏻‍🦰",name:"Sunny"},
+  {emoji:"🧜🏽‍♀️",name:"Luna"}
+];
+
+const startingStock = {
+  coffee:10,
+  milk:15,
+  pearls:12,
+  soda:12,
+  ice:15,
+  tea:12,
+  flour:15,
+  sugar:20,
+  cream:12,
+  fruit:15
+};
+
+const ingredientNames = {
+  coffee:"☕ Coffee beans",
+  milk:"🥛 Milk",
+  pearls:"🫧 Tapioca pearls",
+  soda:"🥤 Soda",
+  ice:"🧊 Ice",
+  tea:"🍵 Tea leaves",
+  flour:"🌾 Flour",
+  sugar:"🍬 Sugar",
+  cream:"🍦 Cream",
+  fruit:"🍓 Fruit"
+};
+
+const upgrades = [
+  {id:"chairs",name:"Pearl Shell Chairs",emoji:"🪑",price:100,description:"Make your customers more comfortable."},
+  {id:"aquarium",name:"Giant Aquarium",emoji:"🐠",price:180,description:"Add a beautiful fish display."},
+  {id:"lights",name:"Fairy Bubble Lights",emoji:"🫧",price:250,description:"Give your café a magical glow."},
+  {id:"garden",name:"Coral Garden",emoji:"🪸",price:350,description:"A beautiful underwater garden."},
+  {id:"counter",name:"Pearl Counter",emoji:"🦪",price:450,description:"A luxurious new serving counter."},
+  {id:"music",name:"Ocean Music System",emoji:"🎶",price:550,description:"Play calming ocean sounds."}
+];
+
+const creatures = [
+  {name:"Blue Tang",emoji:"🐟",unlock:0},
+  {name:"Sea Turtle",emoji:"🐢",unlock:2},
+  {name:"Dolphin",emoji:"🐬",unlock:5},
+  {name:"Jellyfish",emoji:"🪼",unlock:8},
+  {name:"Crab",emoji:"🦀",unlock:12},
+  {name:"Whale",emoji:"🐳",unlock:18},
+  {name:"Octopus",emoji:"🐙",unlock:25},
+  {name:"Starfish",emoji:"⭐",unlock:30}
+];
+
+// ==============================
+// PLAYER DATA
+// ==============================
+
+let state = {
+  money:150,
+  reputation:0,
+  served:0,
+  level:1,
+  day:1,
+  today:0,
+  stock:{...startingStock},
+  upgrades:[],
+  customer:null,
+  prepared:null,
+  dayClosed:false
+};
+
+function saveGame() {
+  localStorage.setItem("oceanCafeSave",JSON.stringify(state));
+  notify("💾 Game saved successfully!");
+}
+
+function loadGame() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("oceanCafeSave"));
+    if(saved) {
+      state = {...state,...saved};
+      state.stock = {...startingStock,...saved.stock};
+    }
+  } catch(e) {
+    console.log("Starting a new game");
+  }
+}
+
+function notify(message) {
+  const box=document.getElementById("notice");
+  box.textContent=message;
+  box.classList.remove("hidden");
+  clearTimeout(window.noticeTimer);
+  window.noticeTimer=setTimeout(()=>box.classList.add("hidden"),2500);
+}
+
+function log(message) {
+  const journal=document.getElementById("journal");
+  journal.innerHTML=message+"<br>"+journal.innerHTML;
+}
+
+// ==============================
+// CUSTOMER SYSTEM
+// ==============================
+
+function newCustomer() {
+  if(state.dayClosed) return notify("🌙 Your café is closed for today!");
+  if(state.customer) return notify("You already have a customer!");
+  if(state.prepared) return notify("Serve your prepared order first!");
+
+  const character=characters[Math.floor(Math.random()*characters.length)];
+  const recipe=recipes[Math.floor(Math.random()*Math.min(recipes.length,4+state.level*2))];
+
+  state.customer={
+    ...character,
+    recipe:recipe.name
+  };
+
+  document.getElementById("customerEmoji").textContent=character.emoji;
+  document.getElementById("customerSpeech").textContent=
+    `"Hi! I'd love a ${recipe.name}, please! ♡"`;
+  document.getElementById("orderLabel").textContent=
+    "ORDER: "+recipe.emoji+" "+recipe.name;
+
+  document.getElementById("newOrder").disabled=true;
+  document.getElementById("preparation").innerHTML=
+    `<p>Customer <b>${character.name}</b> ordered <b>${recipe.name}</b>!</p>
+    <p>Find their order on the menu and prepare it below.</p>`;
+
+  notify("💗 New customer arrived!");
+  log("🐚 "+character.name+" arrived and ordered "+recipe.name+".");
+  render();
+}
+
+function skipCustomer() {
+  if(!state.customer) return notify("No customer to dismiss!");
+  if(!confirm("Are you sure you want this customer to leave?")) return;
+
+  log("👋 "+state.customer.name+" left the café.");
+  state.customer=null;
+  state.prepared=null;
+  resetCustomer();
+  render();
+}
+
+// ==============================
+// COOKING SYSTEM
+// ==============================
+
+function prepareFood(name) {
+  if(!state.customer) return notify("Welcome a customer first!");
+  if(state.prepared) return notify("You already prepared an order!");
+
+  if(state.customer.recipe!==name) {
+    return notify("❌ That's not what your customer ordered!");
+  }
+
+  const recipe=recipes.find(r=>r.name===name);
+
+  for(const [ingredient,amount] of Object.entries(recipe.ingredients)) {
+    if(state.stock[ingredient]<amount) {
+      return notify("⚠️ Not enough "+ingredientNames[ingredient]+"!");
+    }
+  }
+
+  for(const [ingredient,amount] of Object.entries(recipe.ingredients)) {
+    state.stock[ingredient]-=amount;
+  }
+
+  state.prepared=recipe;
+
+  document.getElementById("preparation").innerHTML=`
+    <div style="text-align:center;padding:12px">
+      <div style="font-size:55px">${recipe.emoji}</div>
+      <h3>${recipe.name}</h3>
+      <p>✨ Your order is ready!</p>
+      <button class="action" onclick="serveFood()">
+        💗 Serve Customer
+      </button>
+    </div>`;
+
+  notify("🍰 Your order is ready!");
+  render();
+}
+
+function serveFood() {
+  if(!state.prepared || !state.customer) return;
+
+  const recipe=state.prepared;
+  const customer=state.customer;
+  const tip=Math.floor(Math.random()*6)+3;
+  const bonus=state.upgrades.includes("chairs")?3:0;
+
+  const earnings=recipe.price+tip+bonus;
+
+  state.money+=earnings;
+  state.served++;
+  state.today++;
+  state.reputation=Math.min(5,state.reputation+0.1);
+  state.level=Math.floor(state.served/5)+1;
+
+  log("💰 Served "+recipe.name+" to "+customer.name+". Earned $"+earnings+"!");
+  notify("💗 Great job! +$"+earnings+" including tip!");
+
+  state.customer=null;
+  state.prepared=null;
+
+  document.getElementById("customerEmoji").textContent="🐚";
+  document.getElementById("customerSpeech").textContent=
+    '"Thank you! Everything was delicious!"';
+  document.getElementById("orderLabel").textContent="Order completed!";
+
+  document.getElementById("preparation").innerHTML=
+    "<p>♡ Order completed! Welcome another customer to continue.</p>";
+
+  resetCustomer();
+  render();
+
+  if(state.today>=5 && !state.dayClosed) {
+    notify("🎉 Daily goal completed! Amazing!");
+  }
+
+  if(state.served%5===0) {
+    log("⭐ Your café reached level "+state.level+"!");
+    notify("⭐ Café level increased to "+state.level+"!");
+  }
+
+  saveGame();
+}
+
+function resetCustomer() {
+  document.getElementById("newOrder").disabled=state.dayClosed;
+}
+
+// ==============================
+// MENU
+// ==============================
+
+function renderMenu() {
+  const menu=document.getElementById("menu");
+  menu.innerHTML="";
+
+  recipes.forEach(recipe=>{
+    const div=document.createElement("div");
+    div.className="menu-item";
+    div.innerHTML=`
+      <div class="food">${recipe.emoji}</div>
+      <h3>${recipe.name}</h3>
+      <p>$${recipe.price} · ${recipe.time}s prep</p>
+      <button>Prepare ♡</button>`;
+
+    div.querySelector("button").onclick=()=>prepareFood(recipe.name);
+    menu.appendChild(div);
+  });
+}
+
+// ==============================
+// INVENTORY
+// ==============================
+
+function renderInventory() {
+  const list=document.getElementById("inventoryList");
+  list.innerHTML="";
+
+  Object.entries(state.stock).forEach(([item,amount])=>{
+    const row=document.createElement("div");
+    row.className="inventory-item";
+    row.innerHTML=`
+      <span>${ingredientNames[item]}</span>
+      <span>${amount} units</span>`;
+    list.appendChild(row);
+  });
+}
+
+function restock() {
+  if(state.money<35) return notify("Not enough money to restock!");
+  state.money-=35;
+
+  Object.keys(state.stock).forEach(item=>{
+    state.stock[item]+=10;
+  });
+
+  notify("🧺 All ingredients restocked!");
+  log("🛒 Bought new café supplies.");
+  render();
+}
+
+// ==============================
+// UPGRADES
+// ==============================
+
+function renderUpgrades() {
+  const list=document.getElementById("upgradeList");
+  list.innerHTML="";
+
+  upgrades.forEach(upgrade=>{
+    const bought=state.upgrades.includes(upgrade.id);
+    const row=document.createElement("div");
+    row.className="upgrade";
+
+    row.innerHTML=`
+      <div>
+        <b>${upgrade.emoji} ${upgrade.name}</b>
+        <div style="font-size:12px;color:#91aeb5">${upgrade.description}</div>
+        <small>${bought?"✓ Purchased":"$"+upgrade.price}</small>
+      </div>
+      <button ${bought||state.money<upgrade.price?"disabled":""}>
+        ${bought?"Owned":"Buy"}
+      </button>`;
+
+    row.querySelector("button").onclick=()=>buyUpgrade(upgrade);
+    list.appendChild(row);
+  });
+}
+
+function buyUpgrade(upgrade) {
+  if(state.upgrades.includes(upgrade.id)) return;
+  if(state.money<upgrade.price) return notify("Not enough money!");
+
+  state.money-=upgrade.price;
+  state.upgrades.push(upgrade.id);
+
+  notify("✨ Purchased "+upgrade.name+"!");
+  log("🌸 New upgrade purchased: "+upgrade.name);
+  render();
+}
+
+// ==============================
+// COLLECTION
+// ==============================
+
+function renderCreatures() {
+  const list=document.getElementById("creatureList");
+  list.innerHTML="";
+
+  creatures.forEach(creature=>{
+    const unlocked=state.served>=creature.unlock;
+    const div=document.createElement("div");
+    div.className="menu-item";
+    div.innerHTML=`
+      <div class="food">${unlocked?creature.emoji:"❔"}</div>
+      <h3>${unlocked?creature.name:"Mystery Creature"}</h3>
+      <p>${unlocked?"Discovered!":"Unlock at "+creature.unlock+" customers"}</p>`;
+    list.appendChild(div);
+  });
+}
+
+// ==============================
+// DAY SYSTEM
+// ==============================
+
+function endDay() {
+  if(state.customer) {
+    return notify("Please finish your current customer's order first!");
+  }
+
+  if(!confirm("Close your café and start a new day?")) return;
+
+  const bonus=state.today>=5?50:state.today*5;
+  state.money+=bonus;
+
+  log("🌙 Day "+state.day+" ended. Daily bonus: $"+bonus+".");
+
+  state.day++;
+  state.today=0;
+  state.dayClosed=false;
+
+  Object.keys(state.stock).forEach(item=>{
+    state.stock[item]+=5;
+  });
+
+  notify("☀️ A new day begins! +$"+bonus+" bonus!");
+  render();
+}
+
+function renderGoal() {
+  const count=Math.min(state.today,5);
+  document.getElementById("goalBar").style.width=(count/5*100)+"%";
+  document.getElementById("goalCount").textContent=count+" / 5 customers";
+  document.getElementById("goalText").textContent=
+    state.today>=5?"🎉 Daily goal completed!":"Serve 5 customers today!";
+}
+
+// ==============================
+// TABS
+// ==============================
+
+function showTab(id,button) {
+  ["cafe","inventory","upgrades","collection"].forEach(tab=>{
+    document.getElementById(tab).classList.toggle("hidden",tab!==id);
+  });
+
+  document.querySelectorAll(".tab").forEach(btn=>btn.classList.remove("active"));
+  button.classList.add("active");
+}
+
+// ==============================
+// GAME RENDER
+// ==============================
+
+function render() {
+  document.getElementById("money").textContent="$"+state.money;
+  document.getElementById("rating").textContent=state.reputation.toFixed(1);
+  document.getElementById("served").textContent=state.served;
+  document.getElementById("level").textContent=state.level;
+  document.getElementById("day").textContent="☀️ Day "+state.day;
+  document.getElementById("clock").textContent="🕘 9:00 AM";
+
+  document.getElementById("atmosphere").textContent=
+    state.upgrades.length>=4?"🧜🏻‍♀️ A magical ocean paradise":
+    state.upgrades.length>=2?"🐠 A charming underwater café":
+    "🐚 A cozy little seaside café";
+
+  renderInventory();
+  renderUpgrades();
+  renderCreatures();
+  renderGoal();
+  renderMenu();
+  resetCustomer();
+}
+
+// ==============================
+// BACKGROUND ANIMATION
+// ==============================
+
+function createBubble() {
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
+  const size=Math.random()*20+8;
+
+  bubble.style.width=size+"px";
+  bubble.style.height=size+"px";
+  bubble.style.left=Math.random()*100+"vw";
+  bubble.style.animationDuration=(Math.random()*7+6)+"s";
+
+  document.body.appendChild(bubble);
+  setTimeout(()=>bubble.remove(),14000);
+}
+
+setInterval(createBubble,700);
+
+// ==============================
+// START GAME
+// ==============================
+
+loadGame();
+render();
+
+</script>
+</body>
+</html>
